@@ -1,0 +1,64 @@
+
+# ==============================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==============================
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+*.pem
+*.key
+secrets/
+credentials/
+
+# ==============================
+# PYTHON
+# ==============================
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# MEDICAL DATA & UPLOADS
+# ==============================
+**/uploads/
+**/patient_data/
+**/medical_records/
+
+# ==============================
+# FRONTEND / NODE
+# ==============================
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# ==============================
+# LOGS & TEMPORARY FILES
+# ==============================
+*.log
+*.tmp
+*.bak
+
+# ==============================
+# EDITORS & OPERATING SYSTEM
+# ==============================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #060D1C;
+  --color-navy-900: #0B1730;
+  --color-navy-800: #112246;
+  --color-navy-700: #1B3363;
+  --color-navy-600: #29467E;
+  --color-teal-500: #14B8A6;
+  --color-teal-600: #0D9488;
+  --color-teal-400: #2DD4BF;
+  --color-cyan-500: #06B6D4;
+  --color-surface: #F4F7FB;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  /* Tabular numerals for clinical values */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom stethoscope cursor only on desktop fine pointers when enabled */
+html.medtrace-custom-cursor,
+html.medtrace-custom-cursor body,
+html.medtrace-custom-cursor a,
+html.medtrace-custom-cursor button,
+html.medtrace-custom-cursor [role="button"],
+html.medtrace-custom-cursor label,
+html.medtrace-custom-cursor summary {
+  cursor: none !important;
+}
+
+/* Always restore normal cursor inside typing areas */
+html.medtrace-custom-cursor input,
+html.medtrace-custom-cursor textarea,
+html.medtrace-custom-cursor select,
+html.medtrace-custom-cursor [contenteditable="true"],
+html.medtrace-custom-cursor [contenteditable=""] {
+  cursor: text !important;
+}
+
+html.medtrace-custom-cursor select,
+html.medtrace-custom-cursor input[type="checkbox"],
+html.medtrace-custom-cursor input[type="radio"],
+html.medtrace-custom-cursor input[type="file"],
+html.medtrace-custom-cursor input[type="date"] {
+  cursor: pointer !important;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle clinical grid pattern for hero */
+.clinical-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(20, 184, 166, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 184, 166, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.clinical-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(11, 23, 48, 0.04), 0 4px 16px rgba(11, 23, 48, 0.03);
+}
+
+.clinical-card-hover {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms ease;
+}
+
+.clinical-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20, 184, 166, 0.38);
+  box-shadow: 0 10px 28px rgba(11, 23, 48, 0.07), 0 2px 8px rgba(20, 184, 166, 0.08);
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-dark {
+  background: rgba(11, 23, 48, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
