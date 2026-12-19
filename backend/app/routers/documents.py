@@ -44,7 +44,7 @@ from ..services.gemini_service import (
     verify_quote_in_pages,
 )
 from ..services.pdf_extractor import extract_document_pages
-from ..services.storage_service import get_stored_file_path, save_original_upload
+from ..services.storage_service import delete_stored_file, get_stored_file_path, save_original_upload
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 
@@ -546,6 +546,10 @@ def delete_document(
     title = doc.title
     patient_id = doc.patient_id
 
+    # Delete stored object safely via active backend (never delete shared seed_ files)
+    if stored_name and not stored_name.startswith("seed_"):
+        delete_stored_file(stored_name)
+
     log_audit(
         db,
         actor_user_id=user.id,
@@ -557,13 +561,5 @@ def delete_document(
     )
     db.delete(doc)
     db.commit()
-
-    # Delete stored binary safely (never delete shared seed_ files)
-    if stored_name and not stored_name.startswith("seed_"):
-        try:
-            path = get_stored_file_path(stored_name)
-            path.unlink(missing_ok=True)
-        except Exception:
-            pass
 
     return {"deleted": True, "document_id": document_id}

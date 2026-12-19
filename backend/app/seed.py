@@ -18,6 +18,7 @@ from .models import (
 )
 from .routers.documents import _run_document_pipeline
 from .security import hash_password
+from .services.storage_service import save_bytes_to_storage
 
 
 def _write_synthetic_pdf(dest: Path, pages: List[List[str]]) -> None:
@@ -150,8 +151,7 @@ def _register_seeded_document(
     content = src_path.read_bytes()
     sha256_hash = hashlib.sha256(content).hexdigest()
     stored_filename = f"seed_{src_path.name}"
-    dest = settings.resolved_upload_dir / stored_filename
-    shutil.copyfile(src_path, dest)
+    save_bytes_to_storage(content, stored_filename, "application/pdf", upsert=True)
 
     doc = Document(
         patient_id=patient_id,

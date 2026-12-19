@@ -79,6 +79,8 @@ def health():
     return {
         "status": "ok",
         "database_backend": settings.database_backend_label,
+        "storage_backend": (settings.storage_backend or "local").strip().lower(),
+        "supabase_storage_configured": settings.supabase_storage_configured,
         "gemini_configured": settings.gemini_configured,
         "gemini_primary_configured": settings.gemini_primary_configured,
         "gemini_secondary_configured": settings.gemini_secondary_configured,

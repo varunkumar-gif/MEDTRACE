@@ -29,6 +29,12 @@ class Settings(BaseSettings):
     upload_dir: str = "uploads"
     seed_demo_data: bool = True
 
+    # Supabase Storage (medical report files — private bucket, server-side only)
+    storage_backend: str = "local"
+    supabase_url: str = ""
+    supabase_service_role_key: str = ""
+    supabase_storage_bucket: str = "medtrace-medical-reports"
+
     @property
     def resolved_database_url(self) -> str:
         raw = (self.database_url or "").strip().strip('"').strip("'")
@@ -123,6 +129,14 @@ class Settings(BaseSettings):
         p = self.resolved_primary_api_key
         s = self.resolved_secondary_api_key
         return bool(p and s and p != s)
+
+    @property
+    def supabase_storage_configured(self) -> bool:
+        return bool(
+            (self.supabase_url or "").strip()
+            and (self.supabase_service_role_key or "").strip()
+            and (self.supabase_storage_bucket or "").strip()
+        )
 
     @property
     def gemini_configured(self) -> bool:
